@@ -1,0 +1,39 @@
+[package]
+name = "dissacord"
+version = "0.0.1"
+description = "DEB description"
+authors = ["you"]
+license = "GPL-3.0-only"
+repository = ""
+edition = "2021"
+rust-version = "1.77.2"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.1.0", features = [] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+log = "0.4"
+tauri = { version = "2.4.0", features = [] }
+tauri-plugin-log = "2.0.0-rc"
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2.0.0"
+sha2 = "0.10.8"
+hex = "0.4.3"
+image = "0.25.6"
+reqwest = { version = "0.12", default-features = false, features = [
+	"multipart",
+	"json",
+	"blocking",
+	"rustls-tls",
+] }
+
+[target.'cfg(any(target_os = "android", target_os = "ios"))'.dependencies]
+tauri-plugin-app-events = "0.2"

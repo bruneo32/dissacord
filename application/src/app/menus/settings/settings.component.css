@@ -1,0 +1,153 @@
+:host {
+	position: fixed;
+	display: block;
+	width: 100vw;
+	height: 100vh;
+	overflow-y: auto;
+	background: var(--bg-primary);
+}
+
+p.editable {
+	cursor: text;
+	background: var(--dark-semitranslucid);
+	border-bottom: 1px solid var(--border-color);
+	user-select: text;
+	-webkit-user-select: text;
+}
+
+#full-container {
+	display: block;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+}
+
+#leftbar,
+.main {
+	display: inline-block;
+	vertical-align: top;
+	height: 100vh;
+	padding: 3em 1em;
+	transition: 0s;
+	max-height: 100%;
+}
+
+.main {
+	width: calc(100% - 36vw);
+}
+
+#leftbar:hover,
+.main:hover {
+	overflow-y: auto;
+}
+
+#leftbar {
+	width: 36vw;
+	background: var(--bg-secondary);
+}
+
+#leftbar>* {
+	display: block;
+	width: min(100%, 256px);
+	margin-left: auto;
+	margin-right: 0;
+}
+
+#leftbar>button {
+	text-align: justify;
+	padding: 8px 12px;
+}
+
+#leftbar>hr {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+#leftbar>h1 {
+	color: var(--accent-gray);
+	text-align: left;
+	text-transform: uppercase;
+	font-size: 0.8em;
+	padding: 0.5em;
+}
+
+.update-profile-picture {
+	cursor: pointer;
+	padding: 8px;
+	border-radius: 50%;
+	background: var(--bg-secondary);
+	border: 1px solid var(--border-color);
+	position: relative;
+	top: 2em;
+	right: 2em;
+}
+
+.update-profile-picture:hover {
+	background: var(--border-color);
+}
+
+
+.profile-card {
+	max-width: 512px;
+}
+
+.profile-card>* {
+	display: inline-block;
+	vertical-align: middle;
+}
+
+.profile-card>div:first-child>img {
+	width: 96px;
+	height: 96px;
+	border-radius: 50%;
+	cursor: pointer;
+}
+
+.profile-card>div:nth-child(2) {
+	width: calc(100% - 96px - 32px)
+}
+
+.profile-card>div:nth-child(2) * {
+	display: block;
+	margin: 0;
+	padding: 3px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.profile-card>div:nth-child(2) p {
+	color: var(--text-secondary);
+}
+
+@media only screen and (max-width: 768px) {
+	#full-container {
+		width: 200vw;
+		left: 0;
+	}
+
+	.main,
+	#leftbar {
+		width: 100vw;
+		padding: 1em;
+	}
+
+	#leftbar {
+		text-align: center;
+	}
+
+	#leftbar>* {
+		display: block;
+		width: 100%;
+	}
+
+	#leftbar>button {
+		text-align: center;
+	}
+
+	.mobileShowMain {
+		left: -100vw !important;
+	}
+}

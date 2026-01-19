@@ -1,0 +1,24 @@
+<app-loader *ngIf="loading"></app-loader>
+<div class="center-container">
+	<div class="card">
+		<div style="margin-bottom:1em; text-align:center;">
+			<button title="Close" (click)="dismissMenu.emit()" class="subtle icon-close" style="float:right;"></button>
+			<span style="margin-right:-1em;">Start new chat</span>
+		</div>
+
+		<input [formControl]="searchUsernameInput" placeholder="Username" type="text" class="secondary"
+			style="margin-bottom:1em;">
+		<hr>
+
+		<!-- List of friends (just five maximum) -->
+		<div *ngFor="let user of users$ | async">
+			<div class="chat" (click)="newChatWith($any(user.name))">
+				<img [src-username]="user.name" class="icon" alt="">
+				<div class="summary">
+					<h2>{{ user.name }}</h2>
+					<p>{{ user.status || '** No status **' }}</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

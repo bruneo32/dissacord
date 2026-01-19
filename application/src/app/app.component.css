@@ -1,0 +1,276 @@
+#full-container {
+	display: block;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+}
+
+#selected-menu {
+	display: block;
+	z-index: 1000;
+	position: fixed;
+	top: 0;
+	left: 0;
+	transition: 0s;
+}
+
+#show-image-div {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	background: var(--dark-translucid);
+	z-index: 3333;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+#show-image-div img {
+	max-width: min(100%, 512px);
+	max-height: min(100%, 512px);
+}
+
+#show-image-div button {
+	position: fixed;
+	top: 0;
+	right: 0;
+	margin: 1em;
+	padding: 0.5em;
+}
+
+#leftbar,
+#midbar,
+#rightbar,
+#server-list,
+.channels,
+.main {
+	display: inline-block;
+	vertical-align: top;
+	height: 100vh;
+	transition: 0s;
+}
+
+#rightbar,
+#leftbar {
+	width: 25vw;
+	background: var(--bg-secondary);
+}
+
+#midbar {
+	width: 50vw;
+	background: var(--bg-primary);
+}
+
+#midbar,
+#rightbar {
+	height: calc(100vh - 3em);
+}
+
+#topbar {
+	display: block;
+	width: 100%;
+	background: var(--bg-primary);
+	border-bottom: 1px solid var(--border-color);
+	padding: 1em;
+}
+
+#topbar * {
+	display: inline-block;
+	margin: -1em 0;
+	padding: 0;
+	vertical-align: middle;
+	line-height: 0;
+}
+
+#topbar img {
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	margin: -1em 1em -1em 0;
+}
+
+#topbar button {
+	margin-right: 0.5em;
+}
+
+#server-list {
+	width: 64px;
+	border-right: 1px solid var(--border-color);
+	overflow-x: hidden;
+	overflow-y: hidden;
+}
+
+#server-list:hover {
+	overflow-y: auto;
+}
+
+#server-list img {
+	cursor: pointer;
+	width: 48px;
+	height: 48px;
+	margin: 8px;
+	border-radius: 10px;
+	transition: 0.4s;
+}
+
+#server-list img:hover {
+	border-radius: 50%;
+}
+
+
+.content {
+	width: 75vw;
+}
+
+.channels {
+	width: calc(25vw - 64px);
+	padding: 1em;
+}
+
+#channel-list {
+	overflow-x: hidden;
+	overflow-y: hidden;
+	max-height: calc(100vh - 96px);
+}
+
+#channel-list:hover {
+	overflow-y: auto;
+}
+
+.chat {
+	cursor: pointer;
+	border-bottom: 1px solid var(--border-color);
+}
+
+.chat * {
+	display: inline-block;
+	vertical-align: middle;
+}
+
+.chat img {
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	margin: 1em 8px;
+}
+
+.chat .summary {
+	width: calc(100% - 48px - 16px)
+}
+
+.chat .summary * {
+	display: block;
+	margin: 0;
+	padding: 3px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.chat .summary p {
+	color: var(--text-secondary);
+}
+
+.scrollfix {
+	/* For some reason, on mobile the display:flex does not scroll.
+	 * Hotfix: Wrapping it with a div block */
+	display: block;
+	overflow-y: auto;
+	height: calc(100% - 4.5em);
+	overflow-anchor: none;
+	/* NOTE: This is a hotfix to make sure that the scroll anchor is at the bottom */
+	transform: scaleY(-1);
+}
+
+#messages-container {
+	min-height: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	/* NOTE: This inverts the hotfix from .scrollfix to get readable text */
+	transform: scaleY(-1);
+}
+
+#messages-container .message {
+	padding: 0.5em;
+	border-top: 1px solid var(--border-color);
+}
+
+#messages-container .message * {
+	display: inline-block;
+	vertical-align: top;
+}
+
+#messages-container .message img {
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	margin-top: 0.25em 0;
+}
+
+#messages-container .message .message-content {
+	padding: 0.25em 1em;
+	width: calc(100% - 48px);
+}
+
+#messages-container .message .message-content * {
+	display: block;
+	margin: 0;
+	padding: 0;
+}
+
+#messages-container .message .message-content span {
+	font-weight: normal;
+	color: var(--text-secondary);
+	font-size: 0.8em;
+	margin-left: 0.5em;
+}
+
+.bottom-input-container {
+	padding: 0.25em;
+	display: flex;
+	flex-wrap: nowrap;
+	justify-content: space-between;
+	align-items: stretch;
+}
+
+.bottom-input-container * {
+	margin: 3px;
+}
+
+.bottom-input-container [class^="icon-"],
+.bottom-input-container [class*=" icon-"] {
+	padding: 1em;
+}
+
+@media only screen and (max-width: 768px) {
+	#rightbar {
+		display: none;
+	}
+
+	#midbar {
+		width: 100vw;
+	}
+
+	#full-container {
+		width: 200vw;
+		left: 0;
+	}
+
+	.main,
+	#leftbar {
+		width: 100vw;
+	}
+
+	.channels {
+		width: calc(100vw - 64px);
+	}
+
+	.mobileShowMain {
+		left: -100vw !important;
+	}
+}

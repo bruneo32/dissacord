@@ -1,0 +1,44 @@
+<app-loader *ngIf="loading"></app-loader>
+
+<div id="full-container" [ngClass]="{ 'mobileShowMain': mobileShowMain }">
+	<div id="leftbar">
+		<div style="margin-bottom:1em; text-align:center;">
+			<button title="Close" (click)="dismissMenu.emit()" class="subtle icon-close" style="float:right;"></button>
+			<span style="margin-right:-1em;">Settings</span>
+		</div>
+		<input placeholder="Search..." type="text" class="secondary" style="margin-bottom:1em;">
+		<h1>User settings</h1>
+		<button class="subtle" (click)="mainView='profile'">Profile</button>
+		<hr>
+		<h1>Session</h1>
+		<button class="subtle button-danger" (click)="session_logout()">Log out</button>
+	</div>
+	<div class="main" [ngSwitch]="mainView">
+		<div *ngSwitchCase="'profile'">
+			<h1>
+				<button (click)="mainView=''" class="onlyMobile subtle icon-arrow-left" title="Back"></button>
+				Profile
+			</h1><br>
+			<div class="card-compact profile-card">
+				<div>
+					<img [src-username]="username + nocache" (click)="showImage.emit($any($event.target).src ?? '')"
+						class="icon" />
+					<label for="input-picture" title="Change profile picture"
+						class="update-profile-picture icon-pencil"></label>
+					<input id="input-picture" style="display:none;" type="file" accept="image/*"
+						(change)="changeProfilePicture($event)">
+				</div>
+				<div>
+					<h2>{{ username }}</h2>
+					<p #statusInput data-editing="0" maxLength="128"
+						[attr.contenteditable]="(statusInput.getAttribute('data-editing') == '1')"
+						(click)="statusInput.setAttribute('data-editing', '1')"
+						(blur)="statusInput.setAttribute('data-editing', '0'); updateStatus(statusInput.innerHTML);"
+						[ngClass]="{ 'editable': (statusInput.getAttribute('data-editing') == '1') }">
+						{{ user.status || '** No status **' }}
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

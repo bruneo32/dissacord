@@ -1,0 +1,44 @@
+:host {
+	z-index: 9997;
+	display: block;
+	background: rgba(0, 0, 0, 0.6);
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	transition: 0s;
+}
+
+.circle {
+	transition: 0s;
+
+	display: block;
+	width: min(96px, max(10vw, 10vh));
+	height: min(96px, max(10vw, 10vh));
+
+	position: fixed;
+	top: 50%;
+	left: 50%;
+
+	/* Center without using transform */
+	margin-top: calc(-1 * min(96px, max(10vw, 10vh)) / 2);
+	margin-left: calc(-1 * min(96px, max(10vw, 10vh)) / 2);
+	border-radius: 50%;
+
+	border: 8px solid rgba(255, 255, 255, 0.4);
+	border-top-color: var(--accent);
+
+	animation: spin 0.48s linear infinite;
+}
+
+
+@keyframes spin {
+	0% {
+		transform: rotate(0deg);
+	}
+
+	100% {
+		transform: rotate(360deg);
+	}
+}

@@ -1,0 +1,33 @@
+<app-loader *ngIf="loading"></app-loader>
+
+<div class="center-container">
+	<div style="display:block; padding-top:min(20vh,10vw);"></div>
+
+	<h1>Welcome to Dissacord!</h1>
+
+	<div class="card" *ngIf="stage=='login'" @fadeInOut>
+		<h2>Sign In</h2>
+		<form [formGroup]="loginForm" (ngSubmit)="login()">
+			<input type="text" placeholder="Username" formControlName="username">
+			<input type="password" placeholder="Password" formControlName="password">
+
+			<button type="submit" [disabled]="!loginForm.valid">Login</button>
+			<button (click)="stage='signup'" class="button-outline">Sign Up</button>
+		</form>
+	</div>
+
+	<div class="card" *ngIf="stage=='signup'" @fadeInOut>
+		<h2>Sign Up</h2>
+		<form [formGroup]="signupForm" (ngSubmit)="signup()">
+			<input type="text" placeholder="Username" formControlName="username">
+			<input type="password" placeholder="Password" formControlName="password">
+			<input type="password" placeholder="Repeat password" formControlName="confirmPassword">
+			<button type="submit" [disabled]="!signupForm.valid">Sign Up</button>
+			<button (click)="stage='login'" class="button-outline">Login</button>
+			<p @fadeInOut *ngIf="!passwordLong8" style="padding:8px 8px 0 8px; color:var(--error);">
+				Password must be 8 characters long
+			</p>
+		</form>
+	</div>
+
+</div>

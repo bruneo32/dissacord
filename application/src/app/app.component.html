@@ -1,0 +1,76 @@
+<div *ngIf="connectivityError" id="connectivity_error_div" @conectivityAnim>
+	{{ connectivityError }}
+</div>
+
+<div id="full-container" [ngClass]="{ 'mobileShowMain': mobileShowMain }">
+	<div id="leftbar">
+		<div id="server-list">
+			<img class="icon" src="assets/images/icon.svg" alt="">
+			<hr style="width:48px;">
+			<img class="icon" src="assets/images/default-icon-group.webp" alt="">
+		</div>
+		<div class="channels">
+			<h1>Messages
+				<button (click)="menu='settings'" title="Settings" class="subtle icon-settings"
+					style="float:right;font-size: 1.5em;"></button>
+			</h1>
+			<input placeholder="Search..." type="text" class="secondary"
+				style="width:calc(100% - 1em - 34px); line-height:0;">
+			<button title="Start new chat" (click)="menu='friends'" class="terciary icon-add-friend"
+				style="vertical-align:middle; border-radius:50%;"></button>
+			<br>
+			<hr>
+			<div id="channel-list" *ngFor="let chat of dmChats">
+				<div class="chat" (click)="selectedChat = chat; mobileShowMain = true; messageScrollTo(0);">
+					<img [src-username]="chat.user.name" class="icon" alt="">
+					<div class="summary">
+						<h2>{{ chat.user.name }}</h2>
+						<p>{{ chat.last_message ?? (chat.user.status || '** No status **') }}</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="main">
+		<!-- No chat selected -->
+		<div *ngIf="!selectedChat" class="center-container">
+			<h1>Start a conversation</h1>
+			<p>Click on a friend to start a conversation</p>
+		</div>
+
+		<!-- Chat -->
+		<div *ngIf="!!selectedChat">
+			<div id="topbar">
+				<button (click)="mobileShowMain = false" class="onlyMobile icon-arrow-left"></button>
+				<img [src-username]="selectedChat.user.name" class="icon" alt="">
+				<p>{{ selectedChat.user.name }}</p>
+			</div>
+			<div id="midbar">
+				<div #messageScroll class="scrollfix">
+					<div id="messages-container">
+					</div>
+				</div>
+				<div class="bottom-input-container">
+					<input type="text" placeholder="Type a message..." [(ngModel)]="msgText"
+						(keyup.enter)="sendMessage()" />
+					<button title="Send message" class="icon-send button-outline" (click)="sendMessage()"></button>
+				</div>
+			</div>
+			<div id="rightbar" style="padding:32px;">
+				Nothing yet
+			</div>
+		</div>
+	</div>
+</div>
+
+<div *ngIf="!!menu" id="selected-menu" [@menusFadeInOut]="menu">
+	<app-login *ngIf="menu=='login'" (registerUser)="registerUser()"></app-login>
+	<app-settings *ngIf="menu=='settings'" [(mobileShowMain)]="mobileShowMain" (dismissMenu)="menu=''"
+		(showImage)="showImageSrc=($event).toString()" (registerUser)="registerUser()"></app-settings>
+	<app-friends *ngIf="menu=='friends'" (dismissMenu)="menu=''"></app-friends>
+</div>
+
+<div id="show-image-div" @fadeInOut *ngIf="!!showImageSrc">
+	<img [src]="showImageSrc" alt="" />
+	<button title="Close" class="icon-close terciary" (click)="showImageSrc=''"></button>
+</div>

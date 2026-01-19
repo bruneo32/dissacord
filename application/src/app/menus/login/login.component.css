@@ -1,0 +1,25 @@
+:host {
+	position: fixed;
+	display: block;
+	width: 100vw;
+	height: 100vh;
+	overflow-y: auto;
+	background: var(--bg-primary);
+}
+
+input {
+	margin-bottom: 0.5em;
+}
+
+h1 {
+	padding: 1em;
+}
+
+.center-container {
+	padding: 0;
+}
+
+.card {
+	position: absolute;
+	width: min(calc(800px - 32px), calc(100vw - 32px));
+}
