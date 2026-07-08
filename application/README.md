@@ -95,7 +95,7 @@ This is going hurt
 ### Install Android dependencies
 ```sh
 sudo apt update
-sudo apt install -y openjdk-17-jdk cmake ninja-build
+sudo apt install -y openjdk-21-jdk cmake ninja-build
 ```
 
 ### Setup Android SDK
@@ -106,7 +106,7 @@ unzip /tmp/commandlinetools-linux-* -d $HOME/Android/
 
 ### Setup PATH variables
 ```sh
-export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
 export ANDROID_HOME=$HOME/Android
 export NDK_HOME=$HOME/Android/ndk/26.1.10909125
 export PATH=$PATH:$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/build-tools/33.0.2:$ANDROID_HOME/emulator
@@ -115,7 +115,7 @@ For permanent changes, add them to `.bashrc`
 ```sh
 echo >> $HOME/.bashrc
 echo "# Android" >> $HOME/.bashrc
-echo "export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64" >> $HOME/.bashrc
+echo "export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64" >> $HOME/.bashrc
 echo "export ANDROID_HOME=\$HOME/Android" >> $HOME/.bashrc
 echo "export NDK_HOME=\$HOME/Android/ndk/26.1.10909125" >> $HOME/.bashrc
 echo "export PATH=\$PATH:\$JAVA_HOME/bin:\$ANDROID_HOME/cmdline-tools/bin:\$ANDROID_HOME/platform-tools:\$ANDROID_HOME/build-tools/33.0.2:\$ANDROID_HOME/emulator" >> $HOME/.bashrc
